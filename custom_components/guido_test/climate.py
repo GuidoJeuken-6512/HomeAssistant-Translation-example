@@ -9,7 +9,6 @@ from homeassistant.components.climate import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import translation
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -78,48 +77,19 @@ class GuidoTestClimate(ClimateEntity):
     async def async_added_to_hass(self) -> None:
         """Nach dem Hinzufügen zusätzliche Informationen loggen."""
         await super().async_added_to_hass()
-        await self._async_log_translation_state()
-
-    async def _async_log_translation_state(self) -> None:
         language = self.hass.config.language or "unknown"
         translation_key = self.entity_description.translation_key
+        if not translation_key:
+            self._attr_has_entity_name = False
+            LOGGER.info(
+                "Entity %s hat keinen translation_key, fallback auf statischen Namen.",
+                self.entity_id,
+            )
+            return
         LOGGER.info(
             "Entity %s nutzt translation_key '%s'",
             self.entity_id,
             translation_key,
         )
         LOGGER.info("Aktuelle HA-Sprache laut Entity: %s", language)
-
-        if not translation_key:
-            LOGGER.error("Entity %s hat keinen translation_key.", self.entity_id)
-            return
-
-        try:
-            translations = await translation.async_get(self.hass, language, DOMAIN)
-        except Exception as err:
-            LOGGER.error("Übersetzungen konnten nicht geladen werden: %s", err)
-            return
-
-        platform_domain = getattr(self.platform, "domain", "unknown")
-        entry = (
-            translations.get("entity", {})
-            .get(platform_domain, {})
-            .get(DOMAIN, {})
-            .get(translation_key)
-        )
-        if entry:
-            LOGGER.info(
-                "Gefundene Übersetzung für %s/%s (%s): %s",
-                platform_domain,
-                translation_key,
-                language,
-                entry,
-            )
-        else:
-            LOGGER.error(
-                "Keine Übersetzung für %s/%s in Sprache %s gefunden.",
-                platform_domain,
-                translation_key,
-                language,
-            )
 
