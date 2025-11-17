@@ -1,0 +1,10 @@
+{
+  "domain": "guido_test",
+  "name": "Guido Test",
+  "codeowners": ["@guido"],
+  "version": "1.0.0",
+  "config_flow": true,
+  "dependencies": [],
+  "requirements": []
+}
+

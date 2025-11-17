@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EN-Guido Test Integration",
+        "description": "EN-A test integration to explore translation options"
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "EN-Only one instance is allowed"
+    }
+  },
+  "entity": {
+    "number": {
+      "test_number": {
+        "name": "EN-Test Number"
+      }
+    },
+    "sensor": {
+      "test_sensor": {
+        "name": "EN-Test Sensor"
+      }
+    },
+    "climate": {
+      "test_climate": {
+        "name": "EN-Test Climate"
+      }
+    }
+  },
+  "device": {
+    "guido_test_device": {
+      "name": "EN-Guido Test Device",
+      "manufacturer": "EN-Guido",
+      "model": "EN-Test Device"
+    }
+  }
+}
+

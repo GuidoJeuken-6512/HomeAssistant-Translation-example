@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "DE-Guido Test Integration",
+        "description": "DE-Eine Test-Integration zur Untersuchung von Translation-Optionen"
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "DE-Nur eine Instanz ist erlaubt"
+    }
+  },
+  "entity": {
+    "number": {
+      "test_number": {
+        "name": "DE-Test Nummer"
+      }
+    },
+    "sensor": {
+      "test_sensor": {
+        "name": "DE-Test Sensor"
+      }
+    },
+    "climate": {
+      "test_climate": {
+        "name": "DE-Test Klima"
+      }
+    }
+  },
+  "device": {
+    "guido_test_device": {
+      "name": "DE-Guido Test Gerät",
+      "manufacturer": "DE-Guido",
+      "model": "DE-Test Gerät"
+    }
+  }
+}
+
